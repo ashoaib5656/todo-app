@@ -1,0 +1,16 @@
+
+input{
+  width: 100%;
+}
+
+.todo_text{
+  text-align: left;
+}
+
+.ab_btn{
+  min-width: 60px;
+}
+
+.ab_row{
+  margin: 10px 5px;
+}
