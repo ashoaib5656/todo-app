@@ -33,17 +33,17 @@ const SortDropdown = ({ isDarkMode, selectedSort, onSortChange }: SortDropdownPr
   const selectedLabel = sortOptions.find(opt => opt.id === selectedSort)?.label;
 
   return (
-    <div className="relative w-48 z-40" ref={dropdownRef}>
+    <div className="relative w-full sm:w-48 z-40" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center justify-between w-full px-5 py-3 text-sm font-semibold rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md ${
+        className={`flex items-center justify-between w-full px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-semibold rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md ${
           isDarkMode 
-            ? 'bg-slate-800/80 border-slate-700/50 hover:bg-slate-800 text-slate-200 backdrop-blur-md hover:border-rose-500/50' 
-            : 'bg-white/90 border-slate-200/50 hover:bg-white text-slate-700 backdrop-blur-md hover:border-rose-400'
+            ? 'bg-slate-800/80 border-slate-700/50 hover:bg-slate-800 text-slate-200 backdrop-blur-md hover:border-pink-500/50' 
+            : 'bg-white/90 border-slate-200/50 hover:bg-white text-slate-700 backdrop-blur-md hover:border-pink-400'
         }`}>
         <span>{selectedLabel}</span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <ChevronDown size={18} className="text-rose-500" />
+          <ChevronDown size={18} className="text-pink-500" />
         </motion.div>
       </button>
 
@@ -54,9 +54,9 @@ const SortDropdown = ({ isDarkMode, selectedSort, onSortChange }: SortDropdownPr
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className={`absolute right-0 w-full mt-3 rounded-2xl shadow-xl border overflow-hidden backdrop-blur-xl ${
+            className={`absolute right-0 w-full mt-3 rounded-2xl shadow-md border overflow-hidden backdrop-blur-xl ${
               isDarkMode 
-                ? 'bg-slate-800/95 border-slate-700/50 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]' 
+                ? 'bg-slate-800/95 border-slate-700/50 shadow-md' 
                 : 'bg-white/95 border-slate-200/50 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)]'
             }`}>
             <ul className="py-2">
@@ -67,15 +67,15 @@ const SortDropdown = ({ isDarkMode, selectedSort, onSortChange }: SortDropdownPr
                       onSortChange(option.id);
                       setIsOpen(false);
                     }}
-                    className={`flex items-center justify-between w-full px-5 py-3 text-left text-sm font-medium transition-colors duration-200 ${
+                    className={`flex items-center justify-between w-full px-4 py-2.5 sm:px-5 sm:py-3 text-left text-sm font-medium transition-colors duration-200 ${
                       isDarkMode 
-                        ? 'hover:bg-slate-700/50 hover:text-rose-400' 
-                        : 'hover:bg-slate-50 hover:text-rose-600'
-                    } ${selectedSort === option.id ? (isDarkMode ? 'text-rose-400 bg-rose-500/10' : 'text-rose-600 bg-rose-50') : (isDarkMode ? 'text-slate-300' : 'text-slate-700')}`}>
+                        ? 'hover:bg-slate-700/50 hover:text-pink-400' 
+                        : 'hover:bg-slate-50 hover:text-pink-600'
+                    } ${selectedSort === option.id ? (isDarkMode ? 'text-pink-400 bg-pink-500/10' : 'text-pink-600 bg-pink-50') : (isDarkMode ? 'text-slate-300' : 'text-slate-700')}`}>
                     <span>{option.label}</span>
                     {selectedSort === option.id && (
                       <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                        <Check size={18} className="text-rose-500 stroke-[3]" />
+                        <Check size={18} className="text-pink-500 stroke-[3]" />
                       </motion.div>
                     )}
                   </button>

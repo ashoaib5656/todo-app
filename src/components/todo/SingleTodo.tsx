@@ -32,10 +32,10 @@ const SingleTodo = ({
   return (
     <>
       <div
-        className={`group flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 transform hover:-translate-y-1 ${
+        className={`group flex items-center gap-3 md:gap-4 p-4 md:p-5 rounded-2xl border transition-all duration-300 transform hover:-translate-y-1 ${
           isDarkMode
-            ? "bg-slate-900/40 border-slate-700/50 hover:border-rose-500/30 hover:shadow-lg hover:shadow-rose-500/10 backdrop-blur-md"
-            : "bg-white/70 border-white hover:border-rose-200 shadow-md hover:shadow-xl hover:shadow-rose-500/10 backdrop-blur-md"
+            ? "bg-slate-900/40 border-slate-700/50 hover:border-pink-500/30 hover:shadow-md hover:shadow-pink-500/10 backdrop-blur-md"
+            : "bg-white/70 border-white hover:border-pink-200 shadow-sm hover:shadow-md hover:shadow-pink-500/10 backdrop-blur-md"
         }`}
       >
         <button
@@ -43,7 +43,7 @@ const SingleTodo = ({
           className={`transition-all duration-300 hover:scale-110 ${
             todo.completed
               ? "text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]"
-              : "text-slate-400 hover:text-rose-500"
+              : "text-slate-400 hover:text-pink-500"
           }`}
         >
           {todo.completed ? <CheckCircle size={26} className="fill-emerald-500/10" /> : <Circle size={26} />}
@@ -51,7 +51,7 @@ const SingleTodo = ({
 
         <div className="flex-grow min-w-0">
           <h3
-            className={`font-semibold text-lg truncate transition-all duration-300 ${
+            className={`font-semibold text-base md:text-lg truncate transition-all duration-300 ${
               todo.completed
                 ? "text-slate-500 line-through decoration-slate-500/50 decoration-2"
                 : isDarkMode
@@ -61,7 +61,7 @@ const SingleTodo = ({
           >
             {todo.text}
           </h3>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-500 mt-1">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-pink-500 mt-1">
             <Calendar size={13} />
             <span>
               {new Date(todo.date).toLocaleDateString(undefined, {
@@ -73,7 +73,7 @@ const SingleTodo = ({
 
         <button
           onClick={() => setIsDeleteModalOpen(true)}
-          className={`p-2.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-105 ${
+          className={`p-2.5 rounded-xl opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:scale-105 ${
             isDarkMode
               ? "text-slate-500 hover:text-red-400 hover:bg-red-400/10"
               : "text-slate-400 hover:text-red-500 hover:bg-red-50"
@@ -113,7 +113,7 @@ const SingleTodo = ({
             </button>
             <button
               onClick={confirmDelete}
-              className="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-red-500/30 hover:shadow-red-500/50 active:scale-95"
+              className="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition-all duration-300 shadow-md shadow-red-500/20 active:scale-95"
             >
               Delete Duty
             </button>

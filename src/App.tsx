@@ -22,11 +22,11 @@ function App() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-500 font-sans ${isDarkMode ? "bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"}`}
+      className={`min-h-screen transition-colors duration-500 font-sans ${isDarkMode ? "bg-black text-slate-100" : "bg-slate-50 text-slate-900"}`}
     >
       {/* Decorative Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className={`absolute -top-40 -right-40 w-96 h-96 rounded-full blur-3xl opacity-20 ${isDarkMode ? 'bg-rose-600' : 'bg-rose-300'}`}></div>
+        <div className={`absolute -top-40 -right-40 w-96 h-96 rounded-full blur-3xl opacity-20 ${isDarkMode ? 'bg-pink-600' : 'bg-pink-300'}`}></div>
         <div className={`absolute top-40 -left-20 w-72 h-72 rounded-full blur-3xl opacity-20 ${isDarkMode ? 'bg-pink-600' : 'bg-pink-300'}`}></div>
       </div>
 
@@ -44,18 +44,18 @@ function App() {
           },
         }}
       />
-      <div className="max-w-2xl mx-auto px-4 py-12 relative z-10">
-        <header className="flex justify-between items-center mb-12">
+      <div className="max-w-2xl mx-auto px-4 py-6 md:py-12 relative z-10">
+        <header className="flex justify-between items-center mb-8 md:mb-12">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-4"
           >
-            <div className="bg-gradient-to-br from-rose-500 to-pink-600 p-3 rounded-2xl shadow-lg shadow-rose-500/30 ring-1 ring-white/20">
+            <div className="bg-gradient-to-br from-pink-500 to-fuchsia-600 p-3 rounded-2xl shadow-md shadow-pink-500/20 ring-1 ring-white/20">
               <CheckCircle2 className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
+              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-fuchsia-600">
                 Task Master
               </h1>
               <p className="text-sm font-medium opacity-70 tracking-wide mt-1">
@@ -70,8 +70,8 @@ function App() {
             onClick={toggleTheme}
             className={`p-3.5 rounded-2xl transition-all duration-300 border backdrop-blur-md ${
               isDarkMode
-                ? "bg-slate-900/50 border-slate-700/50 text-yellow-400 hover:bg-slate-800/80 hover:shadow-lg hover:shadow-slate-900/50"
-                : "bg-white/80 border-slate-200/50 text-rose-600 hover:bg-white hover:shadow-lg hover:shadow-slate-200/50"
+                ? "bg-slate-900/50 border-slate-700/50 text-yellow-400 hover:bg-slate-800/80 hover:shadow-md hover:shadow-slate-900/50"
+                : "bg-white/80 border-slate-200/50 text-pink-600 hover:bg-white hover:shadow-md hover:shadow-slate-200/50"
             }`}
           >
             {isDarkMode ? <Sun size={22} className="drop-shadow-sm" /> : <Moon size={22} className="drop-shadow-sm" />}
@@ -82,17 +82,17 @@ function App() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`p-6 rounded-3xl border transition-all duration-500 ${
+            className={`p-4 md:p-5 rounded-2xl border transition-all duration-500 ${
               isDarkMode
-                ? "bg-slate-900/40 border-slate-700/50 backdrop-blur-xl shadow-2xl shadow-slate-900/50"
-                : "bg-white/70 border-white shadow-xl shadow-slate-200/50 backdrop-blur-xl"
+                ? "bg-slate-900/40 border-slate-700/50 backdrop-blur-xl shadow-lg shadow-slate-900/50"
+                : "bg-white border-slate-200 shadow-md shadow-slate-200/60 backdrop-blur-xl"
             }`}
           >
             <AddToDo onNewItem={handleNewItem} isDarkMode={isDarkMode} />
           </motion.section>
 
           <section>
-            <div className="flex justify-end mb-6">
+            <div className="flex sm:justify-end mb-5 md:mb-6">
               <SortDropdown
                 isDarkMode={isDarkMode}
                 selectedSort={sortOrder}
@@ -131,7 +131,7 @@ function App() {
 
         <footer className="mt-20 text-center opacity-60 text-sm font-medium tracking-wide">
           <p>
-            © {new Date().getFullYear()} TodoOne <span className="text-rose-500 font-bold">Premium</span>. Designed for efficiency.
+            © {new Date().getFullYear()} TodoOne <span className="text-pink-500 font-bold">Premium</span>. Designed for efficiency.
           </p>
         </footer>
       </div>
